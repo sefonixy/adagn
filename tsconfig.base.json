@@ -20,6 +20,8 @@
       "@adagn/donations": ["packages/donations/src/index.ts"],
       "@adagn/error": ["packages/error/src/index.ts"],
       "@adagn/organizations": ["packages/organizations/src/index.ts"],
+      "@adagn/shared": ["packages/shared/src/index.ts"],
+      "@adagn/shared/server": ["packages/shared/src/server.ts"],
       "@adagn/types": ["packages/types/src/index.ts"],
       "@adagn/utils": ["packages/utils/src/index.ts"]
     }
