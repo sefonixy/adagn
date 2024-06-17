@@ -1,5 +1,3 @@
-
-
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import {
@@ -15,8 +13,6 @@ import { ExceptionsFilter, PrismaClientExceptionFilter } from '@adagn/error';
 import { ResponseFormatterInterceptor } from '@adagn/utils';
 
 async function bootstrap() {
-
-
   const app = await NestFactory.create<NestFastifyApplication>(
     AppModule,
     new FastifyAdapter(),
@@ -24,8 +20,6 @@ async function bootstrap() {
       bufferLogs: true,
     }
   );
-
-
 
   const httpAdapter = app.getHttpAdapter();
 
@@ -58,8 +52,8 @@ async function bootstrap() {
   app.enableShutdownHooks();
 
   const swaggerConfig = new DocumentBuilder()
-    .setTitle('nx-next-nest-prisma-ory-template API')
-    .setDescription('Your NX template to provide a Seamless Experience.')
+    .setTitle('Adagn API')
+    .setDescription('The Adagn API description')
     .setVersion('0.1')
     .build();
   const document = SwaggerModule.createDocument(app, swaggerConfig);
