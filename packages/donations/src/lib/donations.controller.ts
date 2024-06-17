@@ -1,19 +1,29 @@
-import { Body, Controller, Get, NotFoundException, Param, ParseUUIDPipe, Patch, Post, Req } from "@nestjs/common";
-import { ApiCreatedResponse, ApiOkResponse, ApiTags } from "@nestjs/swagger";
-import { DonationsService } from "./donations.service";
-import { CreateDonationDto, DonationDTO, UpdateDonationDto } from "@adagn/types";
-import { FastifyRequest } from 'fastify';
-
+import {
+  Body,
+  Controller,
+  Get,
+  NotFoundException,
+  Param,
+  ParseUUIDPipe,
+  Patch,
+  Post,
+} from '@nestjs/common';
+import { ApiCreatedResponse, ApiOkResponse, ApiTags } from '@nestjs/swagger';
+import { DonationsService } from './donations.service';
+import {
+  CreateDonationDto,
+  DonationDTO,
+  UpdateDonationDto,
+} from '@adagn/types';
 
 @ApiTags('Donations')
 @Controller('donations')
 export class DonationsController {
   constructor(private donationsService: DonationsService) {}
 
-
   @Post()
   @ApiCreatedResponse({ type: DonationDTO })
-  create(@Body() createDonationDto: CreateDonationDto, @Req() req: FastifyRequest): Promise<DonationDTO> {
+  create(@Body() createDonationDto: CreateDonationDto): Promise<DonationDTO> {
     return this.donationsService.create(createDonationDto);
   }
 
@@ -37,10 +47,10 @@ export class DonationsController {
 
   @Patch(':id')
   @ApiOkResponse({ type: DonationDTO })
-  update(@Param('id', ParseUUIDPipe) id: string, @Body() updateDonationDto: UpdateDonationDto) {
+  update(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() updateDonationDto: UpdateDonationDto
+  ) {
     return this.donationsService.update(id, updateDonationDto);
   }
-
-
 }
-

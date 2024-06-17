@@ -1,21 +1,21 @@
 {
-  "name": "organazations",
+  "name": "organizations",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "packages/organazations/src",
+  "sourceRoot": "packages/organizations/src",
   "projectType": "library",
   "targets": {
     "lint": {
       "executor": "@nx/eslint:lint",
       "outputs": ["{options.outputFile}"],
       "options": {
-        "lintFilePatterns": ["packages/organazations/**/*.ts"]
+        "lintFilePatterns": ["packages/organizations/**/*.ts"]
       }
     },
     "test": {
       "executor": "@nx/jest:jest",
       "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
       "options": {
-        "jestConfig": "packages/organazations/jest.config.ts"
+        "jestConfig": "packages/organizations/jest.config.ts"
       }
     }
   },
