@@ -1,0 +1,28 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2015",
+    "module": "esnext",
+    "lib": ["es2020", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@adagn/config": ["packages/config/src/index.ts"],
+      "@adagn/database": ["packages/database/src/index.ts"],
+      "@adagn/donations": ["packages/donations/src/index.ts"],
+      "@adagn/error": ["packages/error/src/index.ts"],
+      "@adagn/organazations": ["packages/organazations/src/index.ts"],
+      "@adagn/types": ["packages/types/src/index.ts"],
+      "@adagn/utils": ["packages/utils/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}

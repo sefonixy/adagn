@@ -1,0 +1,72 @@
+
+
+import { ValidationPipe } from '@nestjs/common';
+import { NestFactory } from '@nestjs/core';
+import {
+  FastifyAdapter,
+  NestFastifyApplication,
+} from '@nestjs/platform-fastify';
+import { AppModule } from './app/app.module';
+
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import helmet from '@fastify/helmet';
+import csrf from '@fastify/csrf-protection';
+import { ExceptionsFilter, PrismaClientExceptionFilter } from '@adagn/error';
+import { ResponseFormatterInterceptor } from '@adagn/utils';
+
+async function bootstrap() {
+
+
+  const app = await NestFactory.create<NestFastifyApplication>(
+    AppModule,
+    new FastifyAdapter(),
+    {
+      bufferLogs: true,
+    }
+  );
+
+
+
+  const httpAdapter = app.getHttpAdapter();
+
+  // Security plugins
+  app.enableCors();
+  await app.register(helmet);
+  await app.register(csrf);
+
+  // Validation pipe
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,
+      transform: true,
+      forbidNonWhitelisted: true,
+      skipMissingProperties: false,
+      skipNullProperties: false,
+      skipUndefinedProperties: false,
+    })
+  );
+
+  // Errors filters
+  app.useGlobalFilters(
+    new ExceptionsFilter(httpAdapter),
+    new PrismaClientExceptionFilter(httpAdapter)
+  );
+
+  // Response formatter interceptor
+  app.useGlobalInterceptors(new ResponseFormatterInterceptor());
+
+  app.enableShutdownHooks();
+
+  const swaggerConfig = new DocumentBuilder()
+    .setTitle('nx-next-nest-prisma-ory-template API')
+    .setDescription('Your NX template to provide a Seamless Experience.')
+    .setVersion('0.1')
+    .build();
+  const document = SwaggerModule.createDocument(app, swaggerConfig);
+  SwaggerModule.setup('swagger', app, document);
+
+  const port = process.env.PORT || 3000;
+  await app.listen(port, '0.0.0.0');
+}
+
+bootstrap();

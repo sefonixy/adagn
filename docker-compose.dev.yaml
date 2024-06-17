@@ -1,0 +1,41 @@
+version: '3.7'
+
+services:
+  # database
+  db:
+    container_name: dev-db
+    image: postgres:14.1
+    environment:
+      - POSTGRES_USER=adagn
+      - POSTGRES_PASSWORD=adagn
+      - POSTGRES_DB=adagn
+    volumes:
+      - postgres:/data/postgres
+    ports:
+      - 5432:5432
+
+  # auth
+  casdoor:
+    container_name: dev-casdoor
+    image: casbin/casdoor:latest
+    depends_on:
+      - mariadb
+    restart: on-failure
+    volumes:
+      - ./config/casdoor:/conf
+    ports:
+      - 8000:8000
+
+  # auth db
+  mariadb:
+    container_name: dev-mariadb
+    image: mariadb:latest
+    environment:
+      - MYSQL_ROOT_PASSWORD=password
+    volumes:
+      - mariadb:/var/lib/mysql
+    ports:
+      - 3306:3306
+volumes:
+  postgres:
+  mariadb:
