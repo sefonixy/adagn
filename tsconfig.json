@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@adagn/shared-ui": ["packages/shared-ui/src/index.ts"],
+      "@adagn/shared-ui/*": ["packages/shared-ui/src/*"]
+    }
+  }
+}
