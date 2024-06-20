@@ -9,7 +9,7 @@
     "cssVariables": true
   },
   "aliases": {
-    "components": "@adagn/shared/components",
-    "utils": "@adagn/shared/lib"
+    "components": "@adagn/shared-ui/components",
+    "utils": "@adagn/shared-ui/lib/utils"
   }
 }
