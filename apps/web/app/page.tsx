@@ -4,10 +4,18 @@ import Image from "next/image";
 import { PanelsTopLeft } from "lucide-react";
 import { ArrowRightIcon, GitHubLogoIcon } from "@radix-ui/react-icons";
 import { Button, ModeToggle } from "@adagn/shared-ui";
+import { useRouter } from "next/navigation";
+
 
 
 
 export default function HomePage() {
+  const router = useRouter();
+
+  const handleSignIn = () => {
+    router.push("/dashboard");
+  }
+
   return (
     <div className="flex flex-col min-h-screen">
       <header className="z-[50] sticky top-0 w-full bg-background/95 border-b backdrop-blur-sm dark:bg-black/[0.6] border-border/40">
@@ -49,14 +57,8 @@ export default function HomePage() {
                   <ArrowRightIcon className="ml-2" />
                 </Link>
               </Button>
-              <Button variant="outline" asChild>
-                <Link
-                  href="https://ui.shadcn.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Learn shadcn/ui
-                </Link>
+              <Button variant="outline" onClick={handleSignIn}>
+                  Sign in
               </Button>
             </div>
           </section>

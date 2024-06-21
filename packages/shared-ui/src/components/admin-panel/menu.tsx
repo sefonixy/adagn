@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { Ellipsis, LogOut } from "lucide-react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Button, cn, CollapseMenuButton, ScrollArea, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@adagn/shared-ui";
 import { getMenuList } from "@adagn/shared-ui/lib/menu-list";
+import Cookies from "js-cookie";
 
 
 interface MenuProps {
@@ -14,6 +15,13 @@ interface MenuProps {
 export function Menu({ isOpen }: MenuProps) {
   const pathname = usePathname();
   const menuList = getMenuList(pathname);
+  const router = useRouter();
+
+
+  const handleLogout = () => {
+    Cookies.remove("casdoorUser");
+    router.push("/");
+  };
 
   return (
     <ScrollArea className="[&>div>div[style]]:!block">
@@ -99,7 +107,7 @@ export function Menu({ isOpen }: MenuProps) {
               <Tooltip delayDuration={100}>
                 <TooltipTrigger asChild>
                   <Button
-                    onClick={() => {}}
+                    onClick={handleLogout}
                     variant="outline"
                     className="w-full justify-center h-10 mt-5"
                   >
