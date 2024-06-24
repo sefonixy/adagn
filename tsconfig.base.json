@@ -17,6 +17,7 @@
     "paths": {
       "@adagn/config": ["packages/config/src/index.ts"],
       "@adagn/database": ["packages/database/src/index.ts"],
+      "@adagn/auth": ["packages/auth/src/index.ts"],
       "@adagn/donations": ["packages/donations/src/index.ts"],
       "@adagn/error": ["packages/error/src/index.ts"],
       "@adagn/organizations": ["packages/organizations/src/index.ts"],
