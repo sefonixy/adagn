@@ -2,8 +2,13 @@
 import Link from "next/link";
 
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator, ContentLayout } from "@adagn/shared-ui";
-import PlaceholderContent from "@adagn/shared-ui/components/placeholder-content";
-
+import {Organizations } from "@adagn/shared-ui/components/organization";
+import {
+  HydrationBoundary,
+  QueryClient,
+  dehydrate,
+} from "@tanstack/react-query";
+import { prefetchOrganizations } from "@adagn/ui-service";
 
 export default function PostsPage() {
   return (
@@ -23,11 +28,26 @@ export default function PostsPage() {
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbPage>Posts</BreadcrumbPage>
+            <BreadcrumbPage> Organizations </BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
-      <PlaceholderContent />
+      <OrganizationPageContent />
     </ContentLayout>
+  );
+}
+
+
+const OrganizationPageContent =  async () => {
+
+  const queryClient = new QueryClient();
+
+  await prefetchOrganizations(queryClient);
+  return (
+
+
+<HydrationBoundary state={dehydrate(queryClient)}>
+    <Organizations />
+</HydrationBoundary>
   );
 }

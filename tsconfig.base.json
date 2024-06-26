@@ -15,9 +15,9 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
+      "@adagn/auth": ["packages/auth/src/index.ts"],
       "@adagn/config": ["packages/config/src/index.ts"],
       "@adagn/database": ["packages/database/src/index.ts"],
-      "@adagn/auth": ["packages/auth/src/index.ts"],
       "@adagn/donations": ["packages/donations/src/index.ts"],
       "@adagn/error": ["packages/error/src/index.ts"],
       "@adagn/organizations": ["packages/organizations/src/index.ts"],
@@ -25,6 +25,8 @@
       "@adagn/shared-ui/*": ["packages/shared-ui/src/*"],
       "@adagn/shared-ui/server": ["packages/shared-ui/src/server.ts"],
       "@adagn/types": ["packages/types/src/index.ts"],
+      "@adagn/ui-service": ["packages/ui-service/src/index.ts"],
+      "@adagn/ui-service/server": ["packages/ui-service/src/server.ts"],
       "@adagn/utils": ["packages/utils/src/index.ts"]
     }
   },

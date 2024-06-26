@@ -45,19 +45,19 @@ export function getMenuList(pathname: string): Group[] {
       menus: [
         {
           href: "",
-          label: "Posts",
-          active: pathname.includes("/posts"),
+          label: "Organization",
+          active: pathname.includes("/organization"),
           icon: SquarePen,
           submenus: [
             {
-              href: "/posts",
-              label: "All Posts",
-              active: pathname === "/posts"
+              href: "/organization",
+              label: "Organization",
+              active: pathname === "/organization"
             },
             {
-              href: "/posts/new",
-              label: "New Post",
-              active: pathname === "/posts/new"
+              href: "/organization/new",
+              label: "New ",
+              active: pathname === "/organization/new"
             }
           ]
         },

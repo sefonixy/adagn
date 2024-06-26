@@ -9,4 +9,15 @@ export default function middleware(req: NextRequest) {
   if (!isAuthenticated && protectedRoutes.includes(req.nextUrl.pathname)) {
     return NextResponse.redirect(new URL('/login', req.url))
   }
+
+  // if it's authenticated and  trying to access login page, redirect to dashboard
+  if (isAuthenticated && req.nextUrl.pathname === "/login") {
+    return NextResponse.redirect(new URL('/dashboard', req.url))
+  }
+
+  if(isAuthenticated && req.nextUrl.pathname === "/") {
+    return NextResponse.redirect(new URL('/dashboard', req.url))
+  }
+
+  return NextResponse.next()
 }
