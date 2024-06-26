@@ -2,7 +2,7 @@
 
 
 import { formatDate } from "@adagn/shared-ui/lib/utils";
-import { useSingleOrganization } from "@adagn/ui-service";
+import { useOrganization } from "@adagn/ui-service";
 import React from "react";
 
 type Props = {
@@ -10,7 +10,7 @@ type Props = {
 };
 
 export const OrganizationDetail: React.FC<Props> = ({ orgId }) => {
-  const { data: organization, isLoading } = useSingleOrganization(orgId);
+  const { data: organization, isLoading } = useOrganization(orgId);
 
   if (isLoading) {
     return <div>Loading ...</div>;

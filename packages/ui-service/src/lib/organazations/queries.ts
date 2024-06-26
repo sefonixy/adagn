@@ -11,23 +11,11 @@ export const useOrganizations = () =>
     queryFn: fetchOrganization,
   });
 
-export const prefetchOrganizations = async (queryClient: QueryClient) =>
-  await queryClient.prefetchQuery({
-    queryKey: [QueryKeys.ORGANIZATION],
-    queryFn: fetchOrganization,
-  });
 
-export const useSingleOrganization = (orgId: string) =>
+
+export const useOrganization = (orgId: string) =>
   useQuery({
     queryKey: [QueryKeys.ORGANIZATION, orgId],
     queryFn: () => fetchOrganizationById(orgId),
   });
 
-export const prefetchSingleNews = async (
-  queryClient: QueryClient,
-  orgId: string,
-) =>
-  await queryClient.prefetchQuery({
-    queryKey: [QueryKeys.ORGANIZATION, orgId],
-    queryFn: () => fetchOrganizationById(orgId),
-  });
