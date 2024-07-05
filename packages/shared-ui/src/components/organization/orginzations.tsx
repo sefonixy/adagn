@@ -8,6 +8,7 @@ import { OrganizationList } from "./organization-list";
 export const Organizations: React.FC = () => {
   const { data: organizations, isLoading } = useOrganizations();
 
+
   if (isLoading) {
     return (
       <div className="flex flex-1 items-center justify-center gap-2">
@@ -22,3 +23,6 @@ export const Organizations: React.FC = () => {
     </main>
   );
 };
+
+
+
