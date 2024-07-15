@@ -16,6 +16,7 @@
     "baseUrl": ".",
     "paths": {
       "@adagn/auth": ["packages/auth/src/index.ts"],
+      "@adagn/chapa": ["packages/chapa/src/index.ts"],
       "@adagn/config": ["packages/config/src/index.ts"],
       "@adagn/database": ["packages/database/src/index.ts"],
       "@adagn/donations": ["packages/donations/src/index.ts"],
