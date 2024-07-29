@@ -20,8 +20,20 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@adagn/shared-ui";
+import { useRouter } from "next/navigation";
+import Cookies from "js-cookie";
 
 export function UserNav() {
+
+  const router = useRouter();
+
+
+  // TODO: CHECK IF THIS WORKS PROPERLY
+  const handleLogout = () => {
+    Cookies.remove("casdoorUser");
+    Cookies.remove("casdoor_session_id");
+    router.push("/");
+  };
   return (
     <DropdownMenu>
       <TooltipProvider disableHoverableContent>
@@ -68,7 +80,7 @@ export function UserNav() {
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem className="hover:cursor-pointer" onClick={() => {}}>
+        <DropdownMenuItem className="hover:cursor-pointer" onClick={handleLogout}>
           <LogOut className="w-4 h-4 mr-3 text-muted-foreground" />
           Sign out
         </DropdownMenuItem>

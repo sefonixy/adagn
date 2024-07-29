@@ -5,9 +5,9 @@ import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbP
 import PlaceholderContent from "@adagn/shared-ui/components/placeholder-content";
 
 
-export default function NewPostPage() {
+export default function NewOrganizationPage() {
   return (
-    <ContentLayout title="New Post">
+    <ContentLayout title="New Organization">
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
@@ -24,7 +24,7 @@ export default function NewPostPage() {
           <BreadcrumbSeparator />
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
-              <Link href="/posts">Posts</Link>
+              <Link href="/organization">Organizations</Link>
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />

@@ -2,7 +2,8 @@
 import Link from "next/link";
 
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator, ContentLayout } from "@adagn/shared-ui";
-import PlaceholderContent from "@adagn/shared-ui/components/placeholder-content";
+import { Organizations } from "@adagn/shared-ui/components/organization";
+
 
 
 export default function PostsPage() {
@@ -23,11 +24,14 @@ export default function PostsPage() {
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbPage>Posts</BreadcrumbPage>
+            <BreadcrumbPage> Organizations </BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
-      <PlaceholderContent />
+      <Organizations />
     </ContentLayout>
   );
 }
+
+
+

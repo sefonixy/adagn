@@ -9,3 +9,7 @@ export * from './breadcrumb';
 export * from './tooltip';
 export * from './sheet';
 export * from './separator';
+export * from './input';
+export * from './table';
+export * from './checkbox'
+export * from './form';

@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 
 import "./global.css";
+import { ThemeProvider } from "./providers/theme-provider";
+import { QueryClientProvider } from "./providers/query-client-provider";
 
-import { ThemeProvider } from "../providers/theme-provider";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -42,9 +43,12 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={GeistSans.className}>
+        <QueryClientProvider>
+
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           {children}
         </ThemeProvider>
+        </QueryClientProvider>
       </body>
     </html>
   );
