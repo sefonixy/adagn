@@ -1,10 +1,8 @@
-import { Body, Controller, Get, Param, Post } from "@nestjs/common";
-import { ChapaService } from "./chapa.service";
-import { InitializeOptions, VerifyOptions } from "./interfaces";
+import { Body, Controller, Get, Param, Post } from '@nestjs/common';
+import { ChapaService } from './chapa.service';
+import { InitializeOptions, VerifyOptions } from './interfaces';
 
-
-
-@Controller()
+@Controller('chapa-client')
 export class ChapaClientController {
   constructor(private readonly chapaService: ChapaService) {}
 
